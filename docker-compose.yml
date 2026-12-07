@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stock
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-stockpass}
+      POSTGRES_DB: stockwatch
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stock -d stockwatch"]
+      interval: 5s
+      retries: 10
+  api:
+    build: ./backend
+    environment: &env
+      DATABASE_URL: postgresql+psycopg2://stock:${DB_PASSWORD:-stockpass}@db:5432/stockwatch
+      WATCHLIST: /app/config/watchlist.yaml
+      PRICE_INTERVAL: ${PRICE_INTERVAL:-60}
+      CHATGPT_API_KEY: ${CHATGPT_API_KEY:-}
+      SEC_USER_AGENT: ${SEC_USER_AGENT:-}
+      EMAIL_TO: ${EMAIL_TO:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      DIGEST_ID_TIME: ${DIGEST_ID_TIME:-16:45}
+      DIGEST_US_TIME: ${DIGEST_US_TIME:-06:00}
+      DIGEST_MOVE_PCT: ${DIGEST_MOVE_PCT:-4}
+    volumes: ["./config:/app/config"]
+    depends_on: {db: {condition: service_healthy}}
+    ports: ["8000:8000"]
+  worker:
+    build: ./backend
+    command: python -m app.worker
+    environment: *env
+    volumes: ["./config:/app/config"]
+    depends_on: [api]
+  frontend:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [api]
+volumes:
+  pgdata:

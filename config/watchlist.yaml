@@ -1,0 +1,56 @@
+# Asumsi global (bisa diubah, lalu restart worker/api)
+assumptions:
+  ke: 0.12            # required return / cost of equity
+  g: 0.05             # pertumbuhan jangka panjang (dibatasi otomatis)
+  terminal_g: 0.04
+thresholds:
+  strong_buy: 0.25    # margin of safety >= 25%
+  buy: 0.10
+  expensive: -0.10
+  min_quality: 0.6    # rasio cek Buffett yang harus lolos agar boleh "beli"
+markets:
+  ID:
+    name: Indonesia
+    currency: IDR
+    symbol: "Rp"
+    source: yfinance
+    assumptions: {ke: 0.12, g: 0.05, terminal_g: 0.04}
+    news: {hl: id, gl: ID, ceid: "ID:id", word: saham, owner_word: "pemegang saham pengendali"}
+  US:
+    name: Amerika Serikat
+    currency: USD
+    symbol: "US$"
+    source: sec
+    assumptions: {ke: 0.095, g: 0.05, terminal_g: 0.025}
+    news: {hl: en-US, gl: US, ceid: "US:en", word: stock, owner_word: "largest shareholders"}
+stocks:
+  - {ticker: BBCA.JK, name: Bank Central Asia,      sector: bank,         models: [pbv_justified, ddm, per_reversion]}
+  - {ticker: BBRI.JK, name: Bank Rakyat Indonesia,  sector: bank,         models: [pbv_justified, ddm, per_reversion]}
+  - {ticker: BMRI.JK, name: Bank Mandiri,           sector: bank,         models: [pbv_justified, ddm, per_reversion]}
+  - {ticker: BBNI.JK, name: Bank Negara Indonesia,  sector: bank,         models: [pbv_justified, ddm, per_reversion]}
+  - {ticker: TLKM.JK, name: Telkom Indonesia,       sector: telco,        models: [ddm, dcf, per_reversion]}
+  - {ticker: UNVR.JK, name: Unilever Indonesia,     sector: consumer,     models: [ddm, per_reversion, dcf]}
+  - {ticker: ICBP.JK, name: Indofood CBP,           sector: consumer,     models: [ddm, per_reversion, dcf]}
+  - {ticker: INDF.JK, name: Indofood Sukses Makmur, sector: consumer,     models: [ddm, per_reversion, dcf]}
+  - {ticker: HMSP.JK, name: HM Sampoerna,           sector: consumer,     models: [ddm, per_reversion]}
+  - {ticker: KLBF.JK, name: Kalbe Farma,            sector: pharma,       models: [ddm, per_reversion, dcf]}
+  - {ticker: AMRT.JK, name: Sumber Alfaria Trijaya, sector: retail,       models: [per_reversion, dcf]}
+  - {ticker: ASII.JK, name: Astra International,    sector: conglomerate, models: [per_reversion, pbv_reversion, ddm]}
+  - {ticker: ADRO.JK, name: Adaro Energy,           sector: mining,       models: [pbv_reversion, graham]}
+  - {ticker: ANTM.JK, name: Aneka Tambang,          sector: mining,       models: [pbv_reversion, graham]}
+  - {ticker: SMGR.JK, name: Semen Indonesia,        sector: cyclical,     models: [pbv_reversion, dcf]}
+  - {ticker: AAPL,  market: US, name: Apple,                sector: tech,     models: [per_reversion, dcf]}
+  - {ticker: MSFT,  market: US, name: Microsoft,            sector: tech,     models: [per_reversion, dcf]}
+  - {ticker: GOOGL, market: US, name: Alphabet,             sector: tech,     models: [per_reversion, dcf]}
+  - {ticker: V,     market: US, name: Visa,                 sector: payments, models: [per_reversion, dcf]}
+  - {ticker: KO,    market: US, name: Coca-Cola,            sector: consumer, models: [ddm, per_reversion, dcf]}
+  - {ticker: PEP,   market: US, name: PepsiCo,              sector: consumer, models: [ddm, per_reversion, dcf]}
+  - {ticker: PG,    market: US, name: Procter & Gamble,     sector: consumer, models: [ddm, per_reversion, dcf]}
+  - {ticker: MCD,   market: US, name: McDonald's,           sector: consumer, models: [ddm, per_reversion, dcf]}
+  - {ticker: JNJ,   market: US, name: Johnson & Johnson,    sector: pharma,   models: [ddm, per_reversion, dcf]}
+  - {ticker: WMT,   market: US, name: Walmart,              sector: retail,   models: [per_reversion, dcf]}
+  - {ticker: COST,  market: US, name: Costco,               sector: retail,   models: [per_reversion, dcf]}
+  - {ticker: HD,    market: US, name: Home Depot,           sector: retail,   models: [ddm, per_reversion, dcf]}
+  - {ticker: XOM,   market: US, name: Exxon Mobil,          sector: mining,   models: [pbv_reversion, per_reversion]}
+  - {ticker: JPM,   market: US, name: JPMorgan Chase,       sector: bank,     models: [pbv_justified, ddm, per_reversion]}
+  - {ticker: BRK-B, market: US, name: Berkshire Hathaway B, sector: insurance, models: [pbv_reversion]}

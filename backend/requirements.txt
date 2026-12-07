@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+yfinance
+pandas
+numpy
+scikit-learn
+apscheduler
+pyyaml
+python-multipart
+openai
+scipy
+tzdata
